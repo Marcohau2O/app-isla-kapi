@@ -22,13 +22,14 @@ class CommunityService {
 
     final response = await http.post(
       Uri.parse('$baseUrl/create'),
-      headers: {'Content-Type': 'application/json',
-      'Authorization': 'Bearer $token',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
       },
       body: jsonEncode({'content': content}),
     );
 
-    return response.statusCode == 201;
+    return response.statusCode == 200 || response.statusCode == 201;
   }
 
   static Future<bool> commentPost(int postId, String content) async {
@@ -54,6 +55,27 @@ class CommunityService {
       return data.map((e) => Comment.fromJson(e)).toList();
     } else {
       throw Exception('Error al cargar comentarios');
+    }
+  }
+
+  static Future<Map<String, dynamic>?> likePost(int postId) async {
+    final token = await TokenStorage.getToken();
+
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/posts/$postId/like'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      if (response.statusCode == 200) {
+        return jsonDecode(response.body);
+      }
+      return null;
+    } catch (e) {
+      return null;
     }
   }
 

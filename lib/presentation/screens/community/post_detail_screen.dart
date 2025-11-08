@@ -164,7 +164,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                           children: [
                             if (!isMe)
                               Text(
-                                comment.authorName ?? comment.author,
+                                comment.author,
                                 style: TextStyle(
                                   color: AppColors.yellow,
                                   fontWeight: FontWeight.bold,
