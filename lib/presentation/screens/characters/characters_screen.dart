@@ -22,8 +22,9 @@ class _CharactersScreenState extends State<CharactersScreen> {
       appBar: AppBar(
         title: const Text("Personajes - La Isla de Kapi"),
         centerTitle: true,
+        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back, color: Colors.white, size: 30,),
           onPressed: () => context.go('/home'),
         ),
       ),

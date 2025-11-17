@@ -68,7 +68,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
         title: const Text("Post - Chat-Grupo"),
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back, color: Colors.white, size: 30,),
           onPressed: () => context.go('/community'),
         ),
       ),

@@ -197,8 +197,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Perfil"),
+        centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back, color: Colors.white, size: 30),
           onPressed: () => context.go('/home'),
         ),
       ),
@@ -247,14 +248,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         children: [
                           TextFormField(
                             controller: _username,
-                            decoration: const InputDecoration(labelText: "Nombre de usuario"),
+                            style: const TextStyle(color: Colors.white),         // texto blanco
+                            decoration: const InputDecoration(
+                              labelText: "Nombre de usuario",
+                              labelStyle: TextStyle(color: Colors.white70),      // texto del label
+                              enabledBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(color: Colors.white54),
+                              ),
+                              focusedBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(color: Colors.white),
+                              ),
+                            ),
                             validator: (v) => v!.isEmpty ? "Campo obligatorio" : null,
                           ),
                           const SizedBox(height: 16),
                           TextFormField(
                             controller: _email,
-                            decoration:
-                                const InputDecoration(labelText: "Correo electrónico"),
+                            style: const TextStyle(color: Colors.white),
+                            decoration: const InputDecoration(
+                              labelText: "Correo electrónico",
+                              labelStyle: TextStyle(color: Colors.white70),
+                              enabledBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(color: Colors.white54),
+                              ),
+                              focusedBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(color: Colors.white),
+                              ),
+                            ),
                             validator: (v) => v!.isEmpty ? "Campo obligatorio" : null,
                           ),
                           const SizedBox(height: 24),
@@ -262,6 +282,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             onPressed: _saveProfile,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.coral,
+                              foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 40, vertical: 16),
                             ),

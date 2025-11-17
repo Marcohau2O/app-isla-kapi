@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 class AuthService {
   static const String baseUrl = "http://10.0.2.2:8000";
@@ -48,6 +49,31 @@ class AuthService {
         'error': error['detail'] ?? 'Error desconocido'
       };
 
+    }
+  }
+
+  static Future<Map<String, dynamic>> registerFcmToken(String userId) async {
+    try {
+      final url = Uri.parse('$baseUrl/users/$userId/fcm-token');
+      final token = await FirebaseMessaging.instance.getToken();
+
+      if (token == null) {
+        throw Exception("No se pudo obtener el token FCM");
+      }
+
+      final response = await http.post(
+        url,
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({"token": token}),
+      );
+
+      if (response.statusCode == 200) {
+        return {"success": true, "token": token};
+      } else {
+        return {"success": false, "ecrror": response.body};
+      }
+    } catch (e) {
+      return {"success": false, "error": e.toString()};
     }
   }
 }

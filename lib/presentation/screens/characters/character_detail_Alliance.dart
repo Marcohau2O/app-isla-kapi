@@ -10,26 +10,39 @@ class CharacterDetailAlliance extends StatefulWidget {
   State<CharacterDetailAlliance> createState() => _CharacterDetailAlliance();
 }
 
-
 class _CharacterDetailAlliance extends State<CharacterDetailAlliance> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
   final List<Map<String, String>> _storyPages = [
-    { "name": "Kapi", "image": "assets/images/character/kapi-load.png", "description": "Kapi es un explorador valiente, curioso y rápido. Siempre encuentra una solución.", }, 
-    { "name": "Abuela Kapi", "image": "assets/images/character/abuela-kapi.png", "description": "La abuela de Kapi, llena de sabiduría y consejos. Guardiana de historias antiguas.", },
+    {
+      "name": "Kapi",
+      "image": "assets/images/character/kapi-load.png",
+      "description":
+          "Kapi es un explorador valiente, curioso y rápido. Siempre encuentra una solución.",
+    },
+    {
+      "name": "Abuela Kapi",
+      "image": "assets/images/character/abuela-kapi.png",
+      "description":
+          "La abuela de Kapi, llena de sabiduría y consejos. Guardiana de historias antiguas.",
+    },
   ];
 
-    @override
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Aliados"),
-        backgroundColor: Colors.transparent,
+        centerTitle: true,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
-          onPressed: () => context.go('/home'),
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: Colors.white,
+            size: 30,
+          ),
+          onPressed: () => context.go('/characters'),
         ),
       ),
       extendBodyBehindAppBar: true,
@@ -40,7 +53,8 @@ class _CharacterDetailAlliance extends State<CharacterDetailAlliance> {
               child: PageView.builder(
                 controller: _pageController,
                 itemCount: _storyPages.length,
-                onPageChanged: (index) => setState(() => _currentPage = index),
+                onPageChanged: (index) =>
+                    setState(() => _currentPage = index),
                 itemBuilder: (context, index) {
                   final page = _storyPages[index];
                   return AnimatedSwitcher(
@@ -66,7 +80,9 @@ class _CharacterDetailAlliance extends State<CharacterDetailAlliance> {
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
                               shadows: [
-                                Shadow(color: Colors.black54, blurRadius: 4)
+                                Shadow(
+                                    color: Colors.black54,
+                                    blurRadius: 4),
                               ],
                             ),
                           ),
@@ -87,9 +103,10 @@ class _CharacterDetailAlliance extends State<CharacterDetailAlliance> {
                 },
               ),
             ),
+
             const SizedBox(height: 12),
 
-            // 🔹 Indicadores animados
+            // Indicadores animados (puedes quitarlos si no los quieres)
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(
@@ -110,35 +127,6 @@ class _CharacterDetailAlliance extends State<CharacterDetailAlliance> {
             ),
 
             const SizedBox(height: 24),
-
-            Padding(
-              padding: const EdgeInsets.only(bottom: 32.0),
-              child: ElevatedButton(
-                onPressed: () {
-                  if (_currentPage < _storyPages.length - 1) {
-                    _pageController.nextPage(
-                      duration: const Duration(milliseconds: 400),
-                      curve: Curves.easeInOut,
-                    );
-                  } else {
-                    context.go('/home');
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.coral,
-                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-                child: Text(
-                  _currentPage < _storyPages.length - 1
-                      ? "Siguiente"
-                      : "Comenzar Aventura 🚀",
-                  style: const TextStyle(fontSize: 18, color: Colors.white),
-                ),
-              ),
-            ),
           ],
         ),
       ),

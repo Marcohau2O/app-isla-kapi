@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
         actions: [
           IconButton(
             color: Colors.redAccent,
-            icon: const Icon(Icons.logout),
+            icon: const Icon(Icons.logout, size: 33,),
             onPressed: _logout,
             tooltip: "Cerrar sesión",
           )
@@ -47,13 +47,13 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
             children: _tabs.map((tab) {
               return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12.0),
+                padding: const EdgeInsets.symmetric(vertical: 15.0),
                 child: ElevatedButton.icon(
                   icon: Text(tab['icon']!, style: const TextStyle(fontSize: 24)),
                   label: Text(
                     tab['label']!,
                     style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: 19,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

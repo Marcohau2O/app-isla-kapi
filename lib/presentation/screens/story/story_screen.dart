@@ -18,17 +18,17 @@ class _StoryScreenState extends State<StoryScreen> {
     {
       "title": "🌴 Bienvenido a la Isla de Kapi",
       "content": "Un lugar misterioso donde cada rincón guarda secretos y aventuras.",
-      "image": "assets/images/cloud.png",
+      "image": "assets/images/imagen3.jpg",
     },
     {
       "title": "🧭 Explora y Conquista",
       "content": "Recorre los territorios, conoce a los personajes y descubre la historia detrás de la isla.",
-      "image": "assets/images/cloud.png",
+      "image": "assets/images/imagen1.jpg",
     },
     {
       "title": "🔥 Tu Aventura Comienza",
       "content": "Cada decisión cuenta. Forma alianzas y completa las misiones para desvelar todos los secretos.",
-      "image": "assets/images/cloud.png",
+      "image": "assets/images/imagen4.jpg",
     },
   ];
 
@@ -37,10 +37,10 @@ class _StoryScreenState extends State<StoryScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Historia"),
-        backgroundColor: Colors.transparent,
+        centerTitle: true,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 30,),
           onPressed: () => context.go('/home'),
         ),
       ),

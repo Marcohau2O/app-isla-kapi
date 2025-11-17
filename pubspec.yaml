@@ -42,6 +42,9 @@ dependencies:
   http: ^1.2.1
   shared_preferences: ^2.3.2
   jwt_decoder: ^2.0.1
+  firebase_core: ^4.2.1
+  firebase_messaging: ^16.0.4
+  flutter_local_notifications: ^17.0.0
 
 dev_dependencies:
   flutter_test:
@@ -68,6 +71,12 @@ flutter:
     - assets/images/cloud.png
     - assets/images/character/kapi-load.png
     - assets/images/character/abuela-kapi.png
+    - assets/images/character/Enemigo1.png
+    - assets/images/character/Enemigo2.png
+    - assets/images/imagen1.jpg
+    - assets/images/imagen2.jpg
+    - assets/images/imagen3.jpg
+    - assets/images/imagen4.jpg
     - assets/animations/island.json
   # To add assets to your application, add an assets section, like this:
   # assets:

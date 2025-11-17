@@ -80,7 +80,8 @@ class _CreatePostModalState extends State<CreatePostModal> {
             ),
             child: _isPosting
                 ? const CircularProgressIndicator(color: Colors.white)
-                : const Text("Publicar"),
+                : const Text("Publicar",style: TextStyle(color: Colors.white),
+                ),
           ),
         ],
       ),

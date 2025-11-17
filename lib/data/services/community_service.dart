@@ -7,7 +7,13 @@ class CommunityService {
   static const String baseUrl = "http://10.0.2.2:8000/community";
 
   static Future<List<Post>> getPosts() async {
-    final response = await http.get(Uri.parse('$baseUrl/posts'));
+    final token = await TokenStorage.getToken();
+    final response = await http.get(
+      Uri.parse('$baseUrl/posts'),
+      headers: {
+        'Authorization': 'Bearer $token',
+      }
+      );
 
     if (response.statusCode == 200) {
       final List data = jsonDecode(response.body);

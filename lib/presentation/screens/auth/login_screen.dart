@@ -37,7 +37,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
       if (result['success']) {
         final token = result['data']['access_token'];
+        final userId = result['data']['user_id'].toString();
         await TokenStorage.saveToken(token);
+
+        await AuthService.registerFcmToken(userId);
 
         if (mounted) {
           context.pushReplacement('/home');

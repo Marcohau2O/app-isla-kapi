@@ -89,7 +89,7 @@ class _PostCardState extends State<PostCard> {
                   Row(
                     children: [
                       IconButton(
-                        icon: Icon(Icons.favorite, color: hasLiked ? Colors.redAccent : Colors.white54),
+                        icon: Icon(Icons.thumb_up_alt, color: hasLiked ? Colors.blueAccent : Colors.white54),
                         onPressed: _isLiking ? null : _handleLike,
                       ),
                       Text(
