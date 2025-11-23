@@ -6,6 +6,7 @@ import '../../widgets/gradient_background.dart';
 import '../../widgets/kapi_button.dart';
 import '../../../data/services/auth_service.dart';
 import '../../../data/local/token_storage.dart';
+import '../../widgets/alert.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -42,14 +43,21 @@ class _LoginScreenState extends State<LoginScreen> {
 
         await AuthService.registerFcmToken(userId);
 
+        showAppAlert(
+        context,
+        "Inicio de sessión exitoso",
+        color: Colors.green
+        );
+
         if (mounted) {
           context.pushReplacement('/home');
         }
       } else {
-        setState(() => _errorMessage = result['error']);
+        showAppAlert(context, result['error'], color: Colors.red);
+        // setState(() => _errorMessage = result['error']);
       }
     } catch (e) {
-      setState(() => _errorMessage = "Error de conexión con el servidor.");
+      showAppAlert(context, "Error de conexión con el servidor.", color: Colors.amber);
     } finally {
       setState(() => _isLoading = false);
     }

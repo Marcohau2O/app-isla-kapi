@@ -14,6 +14,8 @@ import 'core/theme/app_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  runApp(const KapiApp());
+  
   await Firebase.initializeApp(
     options: FirebaseOptions(
       apiKey: "AIzaSyAeuFQD7cw69E_Ts3b4bmfW7nCwT49VwVc",
@@ -31,7 +33,6 @@ Future<void> main() async {
   await _requestPermissions();
   _configureForeground(notificationService);
 
-  runApp(const KapiApp());
 }
 
 Future<void> _requestPermissions() async {

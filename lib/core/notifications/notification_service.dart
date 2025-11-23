@@ -37,8 +37,6 @@ class NotificationService {
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
-
-    log("🔔 NotificationService inicializado.");
   }
 
   Future<void> showLocal({

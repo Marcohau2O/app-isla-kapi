@@ -1,3 +1,4 @@
+import 'package:app_isla_kappi/presentation/widgets/alert.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/constants/colors.dart';
@@ -25,6 +26,7 @@ class _CreatePostModalState extends State<CreatePostModal> {
     if (success) {
       widget.onPostCreated();
       Navigator.pop(context);
+      showAppAlert(context, "Publicación creada 🌴", color: Colors.green);
     }
   }
 

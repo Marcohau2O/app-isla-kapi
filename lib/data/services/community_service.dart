@@ -2,14 +2,15 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/post_model.dart';
 import '../../../data/local/token_storage.dart';
+import '../../core/config.dart';
 
 class CommunityService {
-  static const String baseUrl = "http://10.0.2.2:8000/community";
+  // static const String baseUrl = "http://192.168.31.229:8000/community";
 
   static Future<List<Post>> getPosts() async {
     final token = await TokenStorage.getToken();
     final response = await http.get(
-      Uri.parse('$baseUrl/posts'),
+      Uri.parse('${Config.baseUrl}/community/posts'),
       headers: {
         'Authorization': 'Bearer $token',
       }
@@ -27,7 +28,7 @@ class CommunityService {
     final token = await TokenStorage.getToken();
 
     final response = await http.post(
-      Uri.parse('$baseUrl/create'),
+      Uri.parse('${Config.baseUrl}/community/create'),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',
@@ -42,7 +43,7 @@ class CommunityService {
     final token = await TokenStorage.getToken();
 
     final response = await http.post(
-      Uri.parse('$baseUrl/posts/$postId/comment'),
+      Uri.parse('${Config.baseUrl}/community/posts/$postId/comment'),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',
@@ -54,7 +55,7 @@ class CommunityService {
   }
 
   static Future<List<Comment>> getComments(int postId) async {
-    final response = await http.get(Uri.parse('$baseUrl/comments/$postId'));
+    final response = await http.get(Uri.parse('${Config.baseUrl}/community/comments/$postId'));
 
     if (response.statusCode == 200) {
       final List data = jsonDecode(response.body);
@@ -69,7 +70,7 @@ class CommunityService {
 
     try {
       final response = await http.post(
-        Uri.parse('$baseUrl/posts/$postId/like'),
+        Uri.parse('${Config.baseUrl}/community/posts/$postId/like'),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',

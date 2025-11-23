@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../widgets/gradient_background.dart';
 import '../../../data/services/profile_service.dart';
 import '../../../core/constants/colors.dart';
+import '../../widgets/alert.dart'; // 🔥 IMPORTANTE
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -17,7 +18,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _username = TextEditingController();
   final TextEditingController _email = TextEditingController();
-  String? _currentUser; // nombre del usuario para la inicial
+  String? _currentUser;
 
   @override
   void initState() {
@@ -28,13 +29,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Future<void> _loadCurrentUser() async {
     final username = await TokenStorage.getUsername();
-    setState(() {
-      _currentUser = username;
-    });
+    setState(() => _currentUser = username);
   }
 
   Future<void> _loadProfile() async {
-    final data = await ProfileService.getProfile();
+    final data = await ProfileService.getProfile(context);
     if (data != null) {
       setState(() {
         _profile = data;
@@ -47,20 +46,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _saveProfile() async {
     if (_formKey.currentState!.validate()) {
       final success = await ProfileService.updateProfile(
+        context,
         _username.text,
         _email.text,
       );
-      if (success && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Perfil actualizado")),
-        );
+
+      if (success) {
         _loadProfile();
       }
     }
   }
 
   Future<void> _changePassword() async {
-
     showDialog(
       context: context,
       builder: (context) {
@@ -78,13 +75,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.3),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             padding: const EdgeInsets.all(24),
             child: Column(
@@ -157,23 +147,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       onPressed: () async {
                         final success = await ProfileService.changePassword(
+                          context,
                           oldController.text,
                           newController.text,
                         );
+
                         Navigator.pop(context);
-                        if (success && context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Contraseña cambiada con éxito"),
-                              backgroundColor: Colors.green,
-                            ),
-                          );
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Error al cambiar la contraseña"),
-                              backgroundColor: Colors.redAccent,
-                            ),
+
+                        if (success) {
+                          showAppAlert(
+                            context,
+                            "Contraseña cambiada con éxito",
+                            color: Colors.green,
                           );
                         }
                       },
@@ -211,7 +196,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Column(
                   children: [
                     const SizedBox(height: 20),
-                    // 🔵 Imagen circular con inicial del nombre
+
                     CircleAvatar(
                       radius: 50,
                       backgroundColor: AppColors.coral.withOpacity(0.8),
@@ -224,6 +209,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 16),
                     Text(
                       _username.text,
@@ -239,19 +225,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           .bodyMedium
                           ?.copyWith(color: Colors.white70),
                     ),
+
                     const SizedBox(height: 30),
 
-                    // 🧾 Formulario de edición
                     Form(
                       key: _formKey,
                       child: Column(
                         children: [
                           TextFormField(
                             controller: _username,
-                            style: const TextStyle(color: Colors.white),         // texto blanco
+                            style: const TextStyle(color: Colors.white),
                             decoration: const InputDecoration(
                               labelText: "Nombre de usuario",
-                              labelStyle: TextStyle(color: Colors.white70),      // texto del label
+                              labelStyle: TextStyle(color: Colors.white70),
                               enabledBorder: UnderlineInputBorder(
                                 borderSide: BorderSide(color: Colors.white54),
                               ),
@@ -261,7 +247,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             validator: (v) => v!.isEmpty ? "Campo obligatorio" : null,
                           ),
+
                           const SizedBox(height: 16),
+
                           TextFormField(
                             controller: _email,
                             style: const TextStyle(color: Colors.white),
@@ -277,18 +265,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             validator: (v) => v!.isEmpty ? "Campo obligatorio" : null,
                           ),
+
                           const SizedBox(height: 24),
+
                           ElevatedButton(
                             onPressed: _saveProfile,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.coral,
                               foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 40, vertical: 16),
+                              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
                             ),
                             child: const Text("Guardar cambios"),
                           ),
+
                           const SizedBox(height: 16),
+
                           OutlinedButton.icon(
                             onPressed: _changePassword,
                             icon: const Icon(Icons.lock_reset, color: Colors.white),
@@ -298,8 +289,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             style: OutlinedButton.styleFrom(
                               side: BorderSide(color: AppColors.beige),
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 30, vertical: 14),
+                              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
                             ),
                           ),
                         ],

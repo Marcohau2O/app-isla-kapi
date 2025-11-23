@@ -4,6 +4,7 @@ import '../../../core/constants/colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../data/services/auth_service.dart';
 import '../../widgets/gradient_background.dart';
+import '../../widgets/alert.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -37,17 +38,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
       );
 
       if (result['success']) {
+        showAppAlert(
+          context, 
+          "Registro exitoso Ahora inicia sesión");
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Registro exitoso. Ahora inicia sessión'))
-          );
+          // ScaffoldMessenger.of(context).showSnackBar(
+          //   const SnackBar(content: Text('Registro exitoso. Ahora inicia sessión'))
+          // );
           context.go('/login');
         }
       } else {
-        setState(() => _errorMessage = result['error']);
+        showAppAlert(
+          context,
+          result['error'],
+          color: Colors.red,
+        );
+        // setState(() => _errorMessage = result['error']);
       }
     } catch (e) {
-      setState(() => _errorMessage = "Error de conexión con el servidor.");
+      showAppAlert(
+        context,
+        "Error de conexión con el servidor.",
+        color: Colors.red
+      );
+      // setState(() => _errorMessage = "Error de conexión con el servidor.");
     } finally {
       setState(() => _isLoading = false);
     }

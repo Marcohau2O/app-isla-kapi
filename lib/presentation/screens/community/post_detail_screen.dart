@@ -6,6 +6,7 @@ import '../../../data/models/post_model.dart';
 import '../../../data/services/community_service.dart';
 import 'package:go_router/go_router.dart';
 import '../../widgets/gradient_background.dart';
+import '../../widgets/alert.dart';
 
 class PostDetailScreen extends StatefulWidget {
   final Post post;
@@ -56,6 +57,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     if (success) {
       _controller.clear();
       _refreshComments();
+      showAppAlert(context, "Comentario enviado", color: Colors.green);
     }
   }
 
